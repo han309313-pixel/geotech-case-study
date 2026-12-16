@@ -28,6 +28,10 @@ def flag_invalid(df):
             issues.append((r["id"], "non-positive amount", r["amount_vnd"]))
     return pd.DataFrame(issues, columns=["id", "problem", "value"])
 
+def has_valid_location(row):
+    """True only when both coordinates are possible on Earth."""
+    return is_valid_lat(row["lat"]) and is_valid_lon(row["lon"])
+
 if __name__ == "__main__":
     tx = pd.read_csv("data/transactions.csv", parse_dates=["time_gmt7"])
     print(flag_invalid(tx))
